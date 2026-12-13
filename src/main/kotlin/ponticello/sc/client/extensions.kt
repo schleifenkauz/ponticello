@@ -3,10 +3,12 @@ package ponticello.sc.client
 import com.illposed.osc.OSCMessage
 import ponticello.impl.Decimal
 import ponticello.impl.Logger
+import ponticello.impl.superColliderPath
 import ponticello.model.obj.playbackSettings
 import ponticello.model.player.ScorePlayer
 import ponticello.ui.launcher.PonticelloLauncher.Companion.currentProject
 import reaktive.value.now
+import java.io.File
 import java.util.concurrent.CompletableFuture
 import kotlin.reflect.full.isSubclassOf
 
@@ -95,4 +97,8 @@ fun SuperColliderClient.schedule(
         println("################ END #################")
     }
     return send("schedule", args, description)
+}
+
+fun SuperColliderClient.executeScript(script: File) {
+    run("thisProcess.interpreter.executeFile(${script.superColliderPath})")
 }

@@ -13,7 +13,7 @@ class ParameterDefSelectorPrompt(
     private val parentObject: ParameterizedObject? = null,
     private val instrumentObject: InstrumentObject? = parentObject?.getInstrument(),
     private val fixedParameterType: ParameterType? = null,
-) : SimpleSelectorPrompt<ParameterDefObject>(options, title) {
+) : SimpleSelectorPrompt<ParameterDefObject>(title, options) {
     override val canCreateItem: Boolean get() = true
 
     override fun extractText(option: ParameterDefObject): String = option.name.now
@@ -29,7 +29,7 @@ class ParameterDefSelectorPrompt(
             is MidiEffectInstrument -> ParameterType.regularTypes - ParameterType.BufferPosition
             is NoInstrument, MidiInstrument -> throw AssertionError()
         }
-        val type = fixedParameterType ?: SimpleSelectorPrompt(availableParameterTypes, "Parameter type")
+        val type = fixedParameterType ?: SimpleSelectorPrompt("Parameter type", availableParameterTypes)
             .showDialog(placement) ?: return null
         val spec = ControlSpecPrompt.createParameter(text, parentObject, type, placement) ?: return null
         return ParameterDefObject(text, spec).withName(text)

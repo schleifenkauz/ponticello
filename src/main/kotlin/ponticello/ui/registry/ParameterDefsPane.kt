@@ -30,7 +30,7 @@ class ParameterDefsPane(
     override fun filter(obj: ParameterDefObject): Boolean = super<SearchableToolPane>.filter(obj)
 
     override fun createNewObject(name: String, promptPlacement: PromptPlacement?): ParameterDefObject? {
-        val type = SimpleSelectorPrompt(ParameterType.regularTypes, "Parameter type")
+        val type = SimpleSelectorPrompt("Parameter type", ParameterType.regularTypes)
             .showPopup(listView, initialOption = ParameterType.Numerical) ?: return null
         val spec = type.defaultControlSpec()
         return ParameterDefObject(name, spec)

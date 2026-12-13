@@ -31,11 +31,11 @@ class QuantizationConfigDialog(
     private val meters = config.context[MeterRegistry].map { obj -> obj.reference() }
     private val clocks = config.context[ClockRegistry].map { obj -> obj.reference() }
 
-    private val meterSelector = SimpleSelectorPrompt(meters, "Choose meter")
+    private val meterSelector = SimpleSelectorPrompt("Choose meter", meters)
         .selectorButton(config.meter)
         .setFixedWidth(SELECTOR_WIDTH)
 
-    private val clockSelector = SimpleSelectorPrompt(clocks, "Choose clock")
+    private val clockSelector = SimpleSelectorPrompt("Choose clock", clocks)
         .selectorButton(config.clock)
         .setFixedWidth(SELECTOR_WIDTH)
 

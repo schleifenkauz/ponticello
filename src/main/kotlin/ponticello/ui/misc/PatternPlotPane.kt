@@ -27,7 +27,7 @@ class PatternPlotPane(private val pattern: GlobalPatternObject) : ToolPane() {
         get() = reactiveValue("Pattern Plot")
 
     private val plot = PatternPlot()
-    private val warpSelector = SimpleSelectorPrompt(Warp.entries, "Select warp")
+    private val warpSelector = SimpleSelectorPrompt("Select warp", Warp.entries)
     private val sampleNumber = TextField("20").apply { prefWidth = 50.0 }
     private val errorDisplay = Label().apply {
         style = "-fx-text-fill: red; -fx-font-weight: bold;"

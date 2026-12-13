@@ -1,17 +1,13 @@
 package ponticello.ui.record
 
 import fxutils.prompt.SimpleSelectorPrompt
-import hextant.context.Context
 import javafx.scene.control.Label
 import javafx.scene.layout.Region
-import ponticello.model.obj.project
-import ponticello.model.project.LIVE_BUFFERS
-import ponticello.model.project.get
 import ponticello.model.record.CaptureSource
 import ponticello.model.record.LiveBufferRegistry
 
 class AudioSourceSelectorPrompt(registry: LiveBufferRegistry) : SimpleSelectorPrompt<CaptureSource>(
-    getOptions(registry), "Select audio input device"
+    "Select audio input device", getOptions(registry)
 ) {
     override fun createCell(option: CaptureSource): Region =
         when (option) {

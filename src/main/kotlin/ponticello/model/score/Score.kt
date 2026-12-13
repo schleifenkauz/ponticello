@@ -217,11 +217,26 @@ open class Score(
 
     fun addTime(location: Decimal, amount: Decimal) {
         undo.record(ScoreEdit.AddTime(location, amount, this))
+        val overlappingInstances = objectInstances.filter { it.start < location && location < it.end }
+        val overlappingObjects = overlappingInstances.map { it.obj }.toSet()
+        if (overlappingInstances.size > overlappingObjects.size) {
+            Logger.warn(
+                "Cannot add time at a point that overlaps with multiple instances of the same object",
+                Logger.Category.Score
+            )
+            return
+        }
         context.withoutUndo {
             for (inst in objectInstances) {
-                if (inst.start > location) {
+                if (inst.start >= location) {
                     val newStart = inst.start + amount
                     inst.setTime(newStart)
+                } else if (inst.end > location) {
+                    val obj = inst.obj
+                    obj.resize(obj.duration + amount, obj.height, ScoreObject.ResizeMode.Regular, Side.RIGHT)
+                    for ((_, env) in obj.envelopeControls()) {
+                        env.movePoints(fromTime = location - inst.start, deltaT = amount)
+                    }
                 }
             }
             val obj = parentObject
@@ -230,15 +245,53 @@ open class Score(
     }
 
     fun deleteTimeRange(start: Decimal, end: Decimal) {
+        val overlappingInstances = objectInstances.filter { inst -> inst.start <= end && start <= inst.end }
+        val overlappingObjects = overlappingInstances.map { it.obj }.toSet()
+        if (overlappingInstances.size > overlappingObjects.size) {
+            Logger.warn(
+                "Cannot delete time range that overlaps with multiple instances of the same object",
+                Logger.Category.Score
+            )
+            return
+        }
         context.compoundEdit("Delete time range") {
             val removedDuration = end - start
             for (inst in objectInstances.toList()) {
-                if (inst.start > start) {
-                    if (inst.start + inst.obj.duration < end) {
-                        removeObject(inst, option = RegistryOption.REMOVE_WITHOUT_ASKING)
-                    } else {
+                when {
+                    inst.end <= start -> continue
+                    inst.start >= end -> {
                         val newStart = (inst.start - removedDuration).coerceAtLeast(zero)
                         inst.setTime(newStart)
+                    }
+
+                    inst.start >= start && inst.end <= end -> {
+                        removeObject(inst, option = RegistryOption.ASK_IF_NEEDED)
+                    }
+
+                    inst.start < start && inst.end > end -> {
+                        for ((_, env) in inst.obj.envelopeControls()) {
+                            env.deleteTimeRange(start - inst.start, end - inst.start)
+                        }
+                        inst.obj.resize(
+                            inst.obj.duration - removedDuration, inst.obj.height,
+                            ScoreObject.ResizeMode.Regular, Side.RIGHT
+                        )
+                    }
+
+                    inst.start < start && inst.end <= end -> {
+                        val newDuration = start - inst.start
+                        inst.obj.resize(
+                            newDuration, inst.obj.height,
+                            ScoreObject.ResizeMode.Regular, Side.RIGHT
+                        )
+                    }
+
+                    inst.start >= start && inst.end > end -> {
+                        val newDuration = inst.end - end
+                        inst.obj.resize(
+                            newDuration, inst.obj.height,
+                            ScoreObject.ResizeMode.Regular, Side.RIGHT
+                        )
                     }
                 }
             }

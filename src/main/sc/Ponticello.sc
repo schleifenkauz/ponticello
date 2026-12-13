@@ -76,6 +76,16 @@ Ponticello {
 		Ponticello.sendMsg('/classes_finished');
 	}
 
+	* run_scripts {
+		postln("RUN SCRIPTS");
+		PathName(project_directory +/+ "scripts").filesDo { |f|
+			if (f.extension == "scd") {
+				f.postln;
+				thisProcess.interpreter.executeFile(f.fullPath);
+			}
+		}
+	}
+
 	* doOnStartUp {
 		if (Server.local.hasBooted.not) {
 			ServerTree.add {

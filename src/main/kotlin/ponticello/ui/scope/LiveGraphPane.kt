@@ -33,7 +33,7 @@ class LiveGraphPane(
         if (target.getSpec().now?.warp != null) RangeOption.Infer
         else RangeOption.Auto
 
-    private val warpSelector = SimpleSelectorPrompt(Warp.entries, "Warp").selectorButton(this::customWarp)
+    private val warpSelector = SimpleSelectorPrompt("Warp", Warp.entries).selectorButton(this::customWarp)
     private val minField = textField(customMin.toString()) styleClass "sleek-text-field"
     private val maxField = textField(customMax.toString()) styleClass "sleek-text-field"
 

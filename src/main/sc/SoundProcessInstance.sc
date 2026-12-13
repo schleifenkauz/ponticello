@@ -167,7 +167,8 @@ SoundProcessInstance : AudioNode {
 		group = grp;
 		if (group.notNil && (def.type != \midi)) {
 			if (midiTrack.isNil && pos.notNil && parent_instance.isNil) {
-				Ponticello.sendMsg('/started_sound_proc', this.nodeID, def.name, pos.t, pos.y);
+				postf("started_sound_proc %, %, %, %\n", this.nodeID, def.name, pos[\t], pos[\y]);
+				Ponticello.sendMsg('/started_sound_proc', this.nodeID, def.name, pos[\t], pos[\y]);
 			};
 		};
 		this.controls_do(_.prepare(this));
@@ -223,7 +224,7 @@ SoundProcessInstance : AudioNode {
 		if (this.type != \routine) {
 			Exception("Attempt to call .startChildInstance on %".format(this)).throw;
 		};
-		p = (t: pos.t + this.current_time, y: pos.y);
+		p = (t: pos[\t] + this.current_time, y: pos.y);
 		//postf("Creating child instance %, with %\n", proc, extra_controls);
 		inst = proc.createInstance(p, 0, extra_controls);
 		inst.parent_instance = this;

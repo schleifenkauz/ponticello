@@ -10,7 +10,7 @@ import ponticello.impl.toDecimal
 import ponticello.impl.zero
 import ponticello.model.instr.BusObject
 import ponticello.model.instr.InstrumentObject
-import ponticello.model.instr.ReferencedSynthDefObject
+import ponticello.model.instr.InstrumentRegistry
 import ponticello.model.obj.BusReference
 import ponticello.model.registry.reference
 import ponticello.model.score.controls.BusControl
@@ -33,7 +33,7 @@ class UtilityFlow(
     @SerialName("name")
     override var _name: ReactiveVariable<String>? = null
 
-    override fun getInstrument(): InstrumentObject = ReferencedSynthDefObject.get("utility")
+    override fun getInstrument(): InstrumentObject = context[InstrumentRegistry].get("utility")
 
     override val instrumentChanged: Reactive
         get() = reactiveVariable(Unit)

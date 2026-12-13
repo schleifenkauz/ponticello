@@ -47,9 +47,9 @@ class LogPane(private val logger: Logger) : ToolPane(), Logger.View {
 
     private val boxes = VBox() styleClass "log-records"
     private val scrollPane = ScrollPane(boxes)
-    private val levelSelector = SimpleSelectorPrompt(Logger.Level.entries, "Select level")
+    private val levelSelector = SimpleSelectorPrompt("Select level", Logger.Level.entries)
         .selectorButton(this::level, displayText = { lvl -> "Level: $lvl" })
-    private val categorySelector = SimpleSelectorPrompt(Logger.Category.values(), "Select category")
+    private val categorySelector = SimpleSelectorPrompt("Select category", Logger.Category.values())
         .selectorButton(this::category, displayText = { cat -> "Category: $cat" })
     private val buttonClear = button("Clear log") { logger.clear() }
     private val searchField = CustomTextField().styleClass("sleek-text-field", "search-field")

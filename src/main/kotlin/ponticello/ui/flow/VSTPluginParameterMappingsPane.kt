@@ -56,7 +56,7 @@ class VSTPluginParameterMappingsPane(
         list: ObjectList<VSTPluginParameterMapping>
     ): VSTPluginParameterMapping? {
         val options = flow.automatableParameters - flow.parameterMappings.mapTo(mutableSetOf()) { mapping -> mapping.name }
-        val name = SimpleSelectorPrompt(options, "Select parameter")
+        val name = SimpleSelectorPrompt("Select parameter", options)
             .showPopup(promptPlacement) ?: return null
         val bus = BusSelectorPrompt(list.context[BusRegistry], "Select control bus", Rate.Control, 1)
             .showPopup(promptPlacement) ?: return null

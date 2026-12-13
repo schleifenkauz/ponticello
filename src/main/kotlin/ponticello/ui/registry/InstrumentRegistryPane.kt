@@ -79,24 +79,11 @@ class InstrumentRegistryPane(
         list: ObjectList<InstrumentObject>
     ): InstrumentObject? {
         val option =
-            SimpleSelectorPrompt(InstrumentType.entries, "Instrument type").showPopup(promptPlacement) ?: return null
+            SimpleSelectorPrompt("Instrument type", InstrumentType.entries).showPopup(promptPlacement) ?: return null
         val name = NamePrompt(instruments, "$option name", "")
             .showDialog(promptPlacement) ?: return null
         return when (option) {
-            InstrumentType.SynthDef -> when {
-                instruments.synthDescLibContains(name) -> {
-                    val reference = YesNoPrompt(
-                        "SynthDef '$name' is already defined in the global SynthDescLib. " +
-                                "Import SynthDef '$name' from SynthDescLib? A new SynthDef will be created otherwise.",
-                        default = true
-                    ).showDialog(anchorNode = this) ?: return null
-                    if (reference) ReferencedSynthDefObject.get(name)
-                    else CustomizableSynthDefObject.create(name)
-                }
-
-                else -> CustomizableSynthDefObject.create(name)
-            }
-
+            InstrumentType.SynthDef -> CustomizableSynthDefObject.create(name)
             InstrumentType.Routine -> RoutineDefObject.newEmpty(name)
             InstrumentType.MidiEffect -> MidiEffectInstrument.newEmpty(name)
         }
@@ -147,7 +134,7 @@ class InstrumentRegistryPane(
                 executes { p, _ ->
                     val library = p.registry.context[GlobalDefinitionLibrary.instruments]
                     val names = library.getNames()
-                    val selected = SimpleSelectorPrompt(names, "Select instrument to load")
+                    val selected = SimpleSelectorPrompt("Select instrument to load", names)
                         .showPopup(anchorNode = p.extraActionBar) ?: return@executes
                     val def = library.get(selected) ?: return@executes
                     if (p.instruments.has(def.name.now)) {
@@ -155,7 +142,7 @@ class InstrumentRegistryPane(
                             "Instrument '${def.name.now}' already exists in project. Overwrite?", default = false
                         ).showDialog(anchorNode = p.extraActionBar) ?: return@executes
                         if (overwrite) {
-                            p.instruments.overwrite(def)
+                            p.instruments.add(def, allowOverwrite = true)
                             def.sync()
                         }
                     } else {

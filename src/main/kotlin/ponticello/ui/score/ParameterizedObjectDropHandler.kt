@@ -97,7 +97,7 @@ class ParameterizedObjectDropHandler(
         return when (controlOptions.size) {
             0 -> null
             1 -> controlOptions.single()
-            else -> SimpleSelectorPrompt(controlOptions.toList(), "Select linked parameter")
+            else -> SimpleSelectorPrompt("Select linked parameter", controlOptions.toList())
                 .showPopup(ev.nextToTarget())
         }
     }

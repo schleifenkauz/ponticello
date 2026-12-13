@@ -161,6 +161,7 @@ class ScExprExpander() : AbstractScExprExpander<ScExpr>() {
     override fun compile(token: String): ScExpr {
         Literal.compile(token).takeIf { it !is Invalid }?.let { return it }
         if (Identifier.isValid(token)) return Identifier(token)
+        if (token == "_") return Underscore
         return when {
             token == "" -> EmptyExpr
             else -> UnrecognizedToken(token)

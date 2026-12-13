@@ -36,7 +36,7 @@ class VSTPluginFlowView(
         fun createPluginSelectorBar(flow: VSTPluginFlow): HBox {
             val pluginSelectorBtn = selectorButton(flow.pluginName) { ev ->
                 val options = VSTPlugins.availablePlugins(flow.context).toList()
-                val newPluginName = SimpleSelectorPrompt(options, "Select VST Plugin")
+                val newPluginName = SimpleSelectorPrompt("Select VST Plugin", options)
                     .showPopup(ev.nextToTarget()) ?: return@selectorButton
                 flow.loadPlugin(newPluginName)
             }
@@ -47,7 +47,7 @@ class VSTPluginFlowView(
             val loadGlobalPresetBtn = Codicons.FOLDER_OPENED.button("Load global preset", "medium-icon-button") { ev ->
                 val options =
                     VSTPlugins.globalPresetList(flow.context, flow.pluginName.now)
-                val presetName = SimpleSelectorPrompt(options, "Select preset")
+                val presetName = SimpleSelectorPrompt("Select preset", options)
                     .showPopup(ev.nextToTarget()) ?: return@button
                 flow.loadGlobalPreset(presetName)
             }

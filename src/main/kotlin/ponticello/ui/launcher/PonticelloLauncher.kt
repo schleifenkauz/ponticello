@@ -130,6 +130,8 @@ class PonticelloLauncher {
                 context,
                 "opening project",
                 clientReady = { client ->
+                    val projectDir = folder.absoluteFile.invariantSeparatorsPath
+                    client.eval("Ponticello.project_directory = \"$projectDir\"").join()
                     val beforeBootFile = folder.resolve("data/scripts").resolve("before_boot.json")
                     if (beforeBootFile.exists()) {
                         try {
@@ -145,16 +147,16 @@ class PonticelloLauncher {
                         val serverOptions = serverOptionsFile.readJson<ServerOptions>(json)
                         serverOptions.configureOptions(client)
                     }
-                    client.run("Ponticello.project_directory = \"${folder.absoluteFile.invariantSeparatorsPath}\"")
                     client.run("s.boot")
                 },
-                serverReady = {
+                serverReady = { client ->
                     progressBar.displayProgress(0.2, "Booted SuperCollider server, opening project...")
                     thread(isDaemon = true) {
                         context[projectDirectory] = folder
                         val project = PonticelloProject.loadFrom(folder, progressBar, targetProgress = 0.5)
                         progressBar.displayProgress(0.5, "Loaded project, initializing...")
                         project.initialize(context, progressBar, totalDeltaProgress = 0.45)
+                        client.eval("Ponticello.run_scripts")
                         project[SERVER_OPTIONS].configureIOBuses()
                         openProject(project)
                     }
@@ -323,8 +325,9 @@ class PonticelloLauncher {
 
             else -> {
                 val recentProject = recentProjects.activeProject()
-                if (recentProject != null) openProject(recentProject, askSync = true)
-                else showLauncher()
+                if (recentProject != null && parameters.named["--launcher"] == null) {
+                    openProject(recentProject, askSync = true)
+                } else showLauncher()
             }
         }
     }
@@ -383,6 +386,7 @@ class PonticelloLauncher {
                 }
             }
         } catch (e: Exception) {
+            e
             Logger.error("Error starting SuperCollider", e, Logger.Category.Project)
             showLauncher()
         }

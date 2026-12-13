@@ -70,8 +70,8 @@ sealed class Warp : ScExpr {
         override fun deserialize(decoder: Decoder): Warp {
             val str = decoder.decodeString()
             return when {
-                str == "lin" || str == "\\lin" -> Linear
-                str == "exp" || str == "\\exp" -> Exponential
+                str == "lin" || str == "\\lin" || str == "linear" -> Linear
+                str == "exp" || str == "\\exp" || str == "exponential" -> Exponential
                 str.startsWith("x^") -> Monomial(str.drop(2).parseDecimal()!!)
                 else -> throw IllegalArgumentException("Invalid warp string $str")
             }

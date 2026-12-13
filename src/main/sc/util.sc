@@ -56,6 +56,18 @@
 
 	num { |default, min, max, warp, step, lag, color| ^this.kr(default, lag, false, [min, max, warp, step, default, color]) }
 
+	spec { |name, default, min, max, warp, step, lag, color|
+		^(name ? this).switch
+		{ \freq }  { this.num(default ? 440, min ? 20, max ? 20000, warp ? \exp, step ? 1, lag ? 0, color ? "blue") }
+		{ \bpf }   { this.num(default ? 440, min ? 20, max ? 20000, warp ? \exp, step ? 1, lag ? 0, color ? "blue") }
+		{ \hpf }   { this.num(default ? 20, min ? 20, max ? 20000, warp ? \exp, step ? 1, lag ? 0, color ? "blue") }
+		{ \lpf }   { this.num(default ? 20000, min ? 20, max ? 20000, warp ? \exp, step ? 1, lag ? 0, color ? "blue") }
+		{ \rq }    { this.num(default ? 1, min ? 0.001, max ? 10, warp ? \exp, step ? 0.001, lag ? 0, color ? "red") }
+		{ \amp }   { this.num(default ? 1, min ? 0, max ? 1, warp ? \lin, step ? 0.01, lag ? 0.02, color ? "red") }
+		{ \level } { this.num(default ? 0, min ? -60, max ? 24, warp ? \lin, step ? 1,    lag ? 0.02, color ? "red") }
+		{ \mix }   { this.num(default ? 0, min ? 0  , max ? 1 , warp ? \lin, step ? 0.01, lag ? 0.02, color ? "white") }
+	}
+
 	name { ^this }
 
 	note { |args| ^(type: \note, instrument: this).putAll(args) }
@@ -116,4 +128,8 @@
 	onNoteOn { |key, func| ^this.register(key, \noteOn, func) }
 
 	onNoteOff { |key, func| ^this.register(key, \noteOff, func) }
+}
+
++ DUGen {
+	++ { |next| ^Dseq([this, next]) }
 }

@@ -69,7 +69,7 @@ class BufferRegistryPane(private val buffers: BufferRegistry) : ObjectRegistryPa
             listView.refilter()
         }
 
-    private val filterSelector = SimpleSelectorPrompt(BufferTypeFilter.entries, "Select filter")
+    private val filterSelector = SimpleSelectorPrompt("Select filter", BufferTypeFilter.entries)
         .selectorButton(this::filter)
 
     override fun defaultState(): ToolPaneState = BufferRegistryPaneState.default()

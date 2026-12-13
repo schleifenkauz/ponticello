@@ -110,7 +110,7 @@ class ObjectSelectorControl<O : NamedObject>(
         override fun displayText(option: O): String = selector.toString(option).now
     }
 
-    private inner class SimpleListSelectorPrompt(registry: List<O>) : SimpleSelectorPrompt<O>(registry, "Select") {
+    private inner class SimpleListSelectorPrompt(registry: List<O>) : SimpleSelectorPrompt<O>("Select", registry) {
         override fun displayText(option: O): String = selector.toString(option).now
     }
 

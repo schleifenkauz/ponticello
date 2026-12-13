@@ -261,7 +261,7 @@ class FlowGroupPane(
 
     override fun createNewObject(promptPlacement: PromptPlacement, list: ObjectList<AudioFlow>): AudioFlow? {
         val options = FlowOption.getOptions(context)
-        val option = SimpleSelectorPrompt(options, "Add flow").showDialog(promptPlacement) ?: return null
+        val option = SimpleSelectorPrompt("Add flow", options).showDialog(promptPlacement) ?: return null
         val takenFlowNames = context[AudioFlows].allFlows().mapTo(mutableSetOf()) { f -> f.name.now }
         val name = option.getNameForFlow(takenFlowNames, promptPlacement) ?: return null
         val flow = option.createFlow(context, promptPlacement) ?: return null

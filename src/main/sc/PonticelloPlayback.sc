@@ -73,7 +73,8 @@ PonticelloPlayback {
 	}
 
 	* sweep {
-		^Sweep.kr(rate: time_warp_bus.kr)
+		var rate = time_warp_bus !? (_.kr) ? 1;
+		^Sweep.kr(0, rate)
 	}
 
 	* freeAfter { |duration|

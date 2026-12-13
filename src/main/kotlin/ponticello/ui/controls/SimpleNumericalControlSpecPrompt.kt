@@ -22,7 +22,7 @@ class SimpleNumericalControlSpecPrompt(
     private val step get() = stepTxt.text.parseDecimal()
 
     private var warp = initialSpec.warp
-    private val warpButton = SimpleSelectorPrompt(Warp.entries, "Choose warp")
+    private val warpButton = SimpleSelectorPrompt("Choose warp", Warp.entries)
         .selectorButton(this::warp) named "Warp"
 
     init {

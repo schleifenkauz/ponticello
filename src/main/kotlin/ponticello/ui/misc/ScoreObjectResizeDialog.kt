@@ -58,11 +58,11 @@ class ScoreObjectResizeDialog(
     }
 
     val meterSelector = SimpleSelectorPrompt(
-        obj.context[MeterRegistry].map(MeterObject::reference), "Choose meter"
+        "Choose meter", obj.context[MeterRegistry].map(MeterObject::reference)
     ).selectorButton(this::meterRef)
         .setFixedWidth(SELECTOR_WIDTH)
 
-    private val durationUnitSelector = SimpleSelectorPrompt(TimeUnit.entries, "Choose duration unit")
+    private val durationUnitSelector = SimpleSelectorPrompt("Choose duration unit", TimeUnit.entries)
         .selectorButton(this::durationUnit)
         .setFixedWidth(SELECTOR_WIDTH)
 

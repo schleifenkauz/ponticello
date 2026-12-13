@@ -17,6 +17,7 @@ import kotlinx.serialization.descriptors.listSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import ponticello.impl.Decimal
+import ponticello.impl.unaryMinus
 import ponticello.impl.withPrecision
 import ponticello.impl.zero
 import ponticello.sc.*
@@ -268,7 +269,7 @@ class Envelope(private val _points: MutableList<EnvelopePoint>) {
         if (endIdx < 0) endIdx = -(endIdx + 1)
         if (endIdx >= src.points.size) endIdx = points.size - 1
         _points.clear()
-        for (i in startIdx .. endIdx) {
+        for (i in startIdx..endIdx) {
             val (t, v) = src.points[i]
             val time = when (i) {
                 startIdx -> zero
@@ -278,6 +279,27 @@ class Envelope(private val _points: MutableList<EnvelopePoint>) {
             _points.add(EnvelopePoint(time, v))
         }
         viewManager.notifyListeners { repaint() }
+    }
+
+    fun movePoints(fromTime: Decimal, deltaT: Decimal) {
+        val idx = points.indexOfFirst { p -> p.time > fromTime }
+        if (idx < 0 || idx == points.indices.last) return
+        var indices: IntProgression = idx..<points.indices.last
+        if (deltaT > zero) indices = indices.reversed()
+        for (i in indices) {
+            val (t, v) = points[i]
+            val newT = t + deltaT
+            editPoint(i, EnvelopePoint(newT, v))
+        }
+    }
+
+    fun deleteTimeRange(start: Decimal, end: Decimal) {
+        val dur = end - start
+        for (i in points.size - 2 downTo 1) {
+            val t = points[i].time
+            if (t in start..end) removePoint(i, undoable = true)
+        }
+        movePoints(end, -dur)
     }
 
     private class AddPoint(val point: EnvelopePoint, val idx: Int, val envelope: Envelope) : AbstractEdit() {

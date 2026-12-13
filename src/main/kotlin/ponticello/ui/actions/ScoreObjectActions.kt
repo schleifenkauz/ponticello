@@ -174,7 +174,7 @@ object ScoreObjectActions {
                 if (instances.any { it.obj !is MidiObject }) return@executes
                 val objects = instances.map { it.obj as MidiObject }.distinct()
                 val tracks = objects.map { it.track.now }.distinct()
-                val track = tracks.singleOrNull() ?: SimpleSelectorPrompt(tracks, "Select track for joined clip")
+                val track = tracks.singleOrNull() ?: SimpleSelectorPrompt("Select track for joined clip", tracks)
                     .showDialog(ev.atMouseCoords()) ?: return@executes
                 val parentScore = instances.mapTo(mutableSetOf(), ScoreObjectInstance::score)
                     .singleOrNull() ?: return@executes

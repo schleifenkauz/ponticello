@@ -20,7 +20,7 @@ class BusControlSpecPrompt(
 
     private val channelsSpinner = IntSpinner(1, 12, initialSpec.channels).minColumns(2) named "Channels"
 
-    private val rateSelector = SimpleSelectorPrompt(Rate.entries, "Choose rate")
+    private val rateSelector = SimpleSelectorPrompt("Choose rate", Rate.entries)
         .selectorButton(this::rate, undoManager = parentObject?.context?.get(UndoManager)) named "Rate"
 
     private val inlineDisplayBox = CheckBox(initialSpec.inlineDisplay) named "Inline display"

@@ -172,7 +172,7 @@ sealed class ScoreObject : AbstractSuperColliderObject() {
         heightBeforeResize = height
         resizeMode = mode
         resizeSide = side
-        envelopesBeforeResize = envelopeControls()
+        envelopesBeforeResize = copyEnvelopeControls()
         return mode != ResizeMode.DeepStretch
     }
 
@@ -233,7 +233,7 @@ sealed class ScoreObject : AbstractSuperColliderObject() {
             }
         }
         if (recordEdit) {
-            val newEnvelopes = envelopeControls()
+            val newEnvelopes = copyEnvelopeControls()
             context[UndoManager].record(
                 ResizeEdit(
                     this, durationBeforeResize, heightBeforeResize,
@@ -245,11 +245,13 @@ sealed class ScoreObject : AbstractSuperColliderObject() {
         }
     }
 
-    private fun envelopeControls(): Map<String, Envelope> = if (this is SoundProcess) controls.mapNotNull { ctrl ->
+    fun envelopeControls(): Map<String, Envelope> = if (this is SoundProcess) controls.mapNotNull { ctrl ->
         val value = ctrl.now
-        if (value is EnvelopeControl) ctrl.name.now to value.points.copy()
+        if (value is EnvelopeControl) ctrl.name.now to value.points
         else null
     }.toMap() else emptyMap()
+
+    private fun copyEnvelopeControls() = envelopeControls().mapValues { (_, points) -> points.copy() }
 
     fun resize(targetDuration: Decimal, targetHeight: Decimal, type: ResizeMode, side: Side) {
         beginResize(type, side)

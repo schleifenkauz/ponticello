@@ -28,7 +28,7 @@ import reaktive.value.now
 class InteractionConfigBar(private val settings: UIState) : HBox() {
     private val snapToggle = toggleSnap.withContext(settings)
 
-    private val optionsPopup = object : SimpleSelectorPrompt<TimeUnit>(TimeUnit.entries, "Select snap option") {
+    private val optionsPopup = object : SimpleSelectorPrompt<TimeUnit>("Select snap option", TimeUnit.entries) {
         override fun createCell(option: TimeUnit): Region = HBox(
             5.0,
             Label(option.name.lowercase()),
@@ -86,7 +86,7 @@ class InteractionConfigBar(private val settings: UIState) : HBox() {
             )
             addItem(
                 "Inline display mode",
-                SimpleSelectorPrompt(InlineControlsDisplay.entries, "Select controls display mode")
+                SimpleSelectorPrompt("Select controls display mode", InlineControlsDisplay.entries)
                     .selectorButton(
                         config.controlsDisplay,
                         undoManager = config.context[UndoManager],

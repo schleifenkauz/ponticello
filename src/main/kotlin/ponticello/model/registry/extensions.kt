@@ -27,7 +27,7 @@ fun BusObject.chooseTargetMixer(project: PonticelloProject, promptPlacement: Pro
     val mixers = project.flows.allFlows().filterIsInstance<MixerFlow>()
     val choices = listOf(AssociatedMixerChoice.None) + mixers.map(AssociatedMixerChoice::Choose)
     if (mixers.isNotEmpty()) {
-        val selector = SimpleSelectorPrompt(choices, "Add bus to mixer?")
+        val selector = SimpleSelectorPrompt("Add bus to mixer?", choices)
         val choice = selector.showDialog(promptPlacement)
         if (choice is AssociatedMixerChoice.Choose) {
             choice.mixer.addSource(this)

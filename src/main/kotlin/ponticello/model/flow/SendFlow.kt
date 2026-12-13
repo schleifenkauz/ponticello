@@ -9,7 +9,7 @@ import ponticello.impl.copy
 import ponticello.impl.toDecimal
 import ponticello.model.instr.BusObject
 import ponticello.model.instr.InstrumentObject
-import ponticello.model.instr.ReferencedSynthDefObject
+import ponticello.model.instr.InstrumentRegistry
 import ponticello.model.obj.BusReference
 import ponticello.model.registry.reference
 import ponticello.model.score.controls.BusControl
@@ -45,7 +45,7 @@ class SendFlow(
     override val instrumentChanged: Reactive
         get() = reactiveValue(Unit)
 
-    override fun getInstrument(): InstrumentObject = ReferencedSynthDefObject.get("send")
+    override fun getInstrument(): InstrumentObject = context[InstrumentRegistry].get("send")
 
     @Transient
     override lateinit var controls: ParameterControlList

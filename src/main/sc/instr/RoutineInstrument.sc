@@ -36,7 +36,7 @@ RoutineInstrument : NamedObject {
 				}
 			};
 			score = inst.children.collect { |child|
-				[child.pos.t, child.def.name/*TODO: extra_controls*/]
+				[child.pos[\t], child.def.name/*TODO: extra_controls*/]
 			};
 			inst.clock_time = nil;
 			Ponticello.sendMsg('/generated_score', inst.def.name, *score.flatten.postln);

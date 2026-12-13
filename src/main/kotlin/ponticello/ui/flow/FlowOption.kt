@@ -88,7 +88,7 @@ sealed interface FlowOption {
         override fun createFlow(context: Context, promptPlacement: PromptPlacement): AudioFlow? {
             val presets = VSTPlugins.globalPresetList(context, pluginName)
             val preset = if (presets.isNotEmpty()) {
-                SimpleSelectorPrompt(listOf("<no preset>") + presets, "Select preset")
+                SimpleSelectorPrompt("Select preset", listOf("<no preset>") + presets)
                     .showDialog(promptPlacement)
                     .takeIf { it != "<no preset>" }
             } else null

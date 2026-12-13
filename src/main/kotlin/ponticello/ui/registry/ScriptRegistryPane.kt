@@ -43,7 +43,7 @@ class ScriptRegistryPane(
     override fun createNewObject(name: String, promptPlacement: PromptPlacement?): ScriptObject? {
         val options = SCRIPT_TYPE_OPTIONS
         val placement = promptPlacement ?: PromptPlacement.RelativeTo(this)
-        val type = SimpleSelectorPrompt(options, "Script type")
+        val type = SimpleSelectorPrompt("Script type", options)
             .selectInitialOption(ScriptObject.Type.REGULAR)
             .showDialog(placement) ?: return null
         return ScriptObject.create(type, name)
@@ -53,7 +53,7 @@ class ScriptRegistryPane(
         get() = ScriptObject.DATA_FORMAT
 
     override fun getHeaderContent(obj: ScriptObject): List<Node> {
-        val typeSelector = SimpleSelectorPrompt(SCRIPT_TYPE_OPTIONS, "Script type")
+        val typeSelector = SimpleSelectorPrompt("Script type", SCRIPT_TYPE_OPTIONS)
             .selectorButton(obj.type).setFixedWidth(120.0)
         if (obj.type.now == ScriptObject.Type.BEFORE_BOOT) typeSelector.isDisable = true
         return listOf(typeSelector)

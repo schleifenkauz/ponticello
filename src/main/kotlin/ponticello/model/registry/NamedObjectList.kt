@@ -19,22 +19,26 @@ abstract class NamedObjectList<O : NamedObject> : ObjectList<O>() {
 
     fun has(name: String) = objects.any { it.name.now == name }
 
-    fun overwrite(obj: O) {
-        val old = get(obj.name.now)
-        val index = objects.indexOf(old)
-        remove(old)
-        add(obj, index)
-    }
-
-    override fun add(obj: O, idx: Int) {
+    open fun add(obj: O, idx: Int = objects.size, allowOverwrite: Boolean = false) {
+        var insertionIdx = idx
         if (obj.name.now != NamedObject.NO_NAME && has(obj.name.now)) {
-            Logger.severe("$objectType with name ${obj.name.now} already registered.", Logger.Category.Registries)
-            return
+            if (allowOverwrite) {
+                val old = get(obj.name.now)
+                if (idx == objects.size) {
+                    insertionIdx = objects.indexOf(old)
+                }
+                remove(old)
+            } else {
+                Logger.severe("$objectType with name ${obj.name.now} already registered.", Logger.Category.Registries)
+                return
+            }
         }
-        super.add(obj, idx)
+        super.add(obj, insertionIdx)
         obj.onAdded()
         obj.activate()
     }
+
+    override fun add(obj: O, idx: Int) = add(obj, idx, allowOverwrite = false)
 
     override fun remove(obj: O) {
         super.remove(obj)

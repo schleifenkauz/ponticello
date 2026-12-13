@@ -88,7 +88,7 @@ class MidiObjectView(
                 val rootPitch = reactiveVariable(MidiPitch(0))
                 val rootPitchSelector = OptionSpinner(
                     rootPitch, MidiPitch.allPitchClasses(),
-                    selectorPrompt = SimpleSelectorPrompt(MidiPitch.allPitchClasses(), "Select root pitch class")
+                    selectorPrompt = SimpleSelectorPrompt("Select root pitch class", MidiPitch.allPitchClasses())
                 )
                 addItem("Root pitch class", rootPitchSelector)
                 val registerSpinner = IntSpinner(0, 10, 4).minColumns(2) named "Base register"

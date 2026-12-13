@@ -111,17 +111,20 @@ class AudioFlowGroup(
     }
 
     fun createGroupOnServer() {
+        if (name.now == "sine") return
         client.eval(description = "Create flow group ${name.now}") {
             insertFlowGroup()
-            for (flow in flows) {
-                try {
+        }.join()
+        for (flow in flows) {
+            try {
+                client.eval(description = "Create flow ${flow.name.now}") {
                     flow.run { addToGroup(this@AudioFlowGroup, NodePlacement.tail(groupName)) }
                     appendLine(";")
-                } catch (e: Exception) {
-                    throw e
-                }
+                }.join()
+            } catch (e: Exception) {
+                throw e
             }
-        }.join()
+        }
     }
 
     fun recreateFlows() {

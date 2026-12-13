@@ -64,7 +64,7 @@ class BusRegistryPane(busses: BusRegistry) : ObjectRegistryPane<BusObject>(busse
             listView.refilter()
         }
 
-    private val filterSelector = SimpleSelectorPrompt(BusTypeFilter.entries, "Select filter")
+    private val filterSelector = SimpleSelectorPrompt("Select filter", BusTypeFilter.entries)
         .selectorButton(this::filter)
 
     private val midiContext = ControlBusesMidiContext(busses)
@@ -100,7 +100,7 @@ class BusRegistryPane(busses: BusRegistry) : ObjectRegistryPane<BusObject>(busse
 
     override fun createNewObject(name: String, promptPlacement: PromptPlacement?): BusObject? {
         val placement = promptPlacement ?: PromptPlacement.RelativeTo(this)
-        val rate = SimpleSelectorPrompt(Rate.entries, "Bus type")
+        val rate = SimpleSelectorPrompt("Bus type", Rate.entries)
             .showDialog(placement) ?: return null
 
         val defaultChannels = when (rate) {

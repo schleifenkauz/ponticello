@@ -272,7 +272,7 @@ class SampleObject(
     }
 
     companion object {
-        val SUPPORTED_AUDIO_FORMATS = arrayOf("wav", "flac", "aiff", "au", "ogg")
+        val SUPPORTED_AUDIO_FORMATS = arrayOf("wav", "flac", "aiff", "au", "ogg", "mp3", "mp4")
 
         private fun relativizePath(base: File, audioFile: File): String {
             val relativized = audioFile.relativeTo(base)

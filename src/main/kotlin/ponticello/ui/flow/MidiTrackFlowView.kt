@@ -112,7 +112,7 @@ class MidiTrackFlowView(private val flow: MidiTrackFlow) : VBox(), ListDisplayCo
 
         is MidiGridInstrument -> {
             val availableTargets = MidiGridInstrument.Target.options(obj.context)
-            val targetSelector = SimpleSelectorPrompt(availableTargets, "Choose target")
+            val targetSelector = SimpleSelectorPrompt("Choose target", availableTargets)
                 .selectorButton(obj.target, undoManager = obj.context[UndoManager])
             listOf(Label("Grid"), GridBanksBar(obj), targetSelector)
         }

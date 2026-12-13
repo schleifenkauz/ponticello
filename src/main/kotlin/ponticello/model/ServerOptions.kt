@@ -38,7 +38,7 @@ data class ServerOptions(
             +"s.options.memSize = $memSize"
             +"s.options.numWireBufs = $numWireBufs"
             +"s.options.sampleRate = $sampleRate"
-            +"s.options.maxLogins = 2"
+            +"s.options.maxLogins = 4"
         }.join()
         if (initialized) configureIOBuses()
     }

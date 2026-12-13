@@ -233,6 +233,9 @@ data class Identifier(val text: String) : SimpleScElement(text), AssignableScExp
 }
 
 @Serializable
+data object Underscore : SimpleScElement("_"), ScExpr
+
+@Serializable
 data class RawScExpr(val code: String) : ScExpr {
     override fun code(writer: ScWriter, context: Context) = writer.append(code)
 }

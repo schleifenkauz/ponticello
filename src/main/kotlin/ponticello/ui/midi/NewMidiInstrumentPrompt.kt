@@ -70,7 +70,7 @@ class NewMidiInstrumentPrompt(
             is VST -> {
                 val presets = VSTPlugins.globalPresetList(context, pluginName)
                 val preset = if (presets.isNotEmpty()) {
-                    SimpleSelectorPrompt(listOf("<no preset>") + presets, "Select preset")
+                    SimpleSelectorPrompt("Select preset", listOf("<no preset>") + presets)
                         .showPopup(promptPlacement)
                         .takeIf { it != "<no preset>" }
                 } else null

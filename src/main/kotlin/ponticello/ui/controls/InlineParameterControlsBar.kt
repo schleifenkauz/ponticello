@@ -109,7 +109,7 @@ class InlineParameterControlsBar(
         val spec = control.spec.now ?: return
         val options = ControlType.all.filter { option -> option.applicableOn(control.parentObject, spec) }
         if (options.size <= 1) return
-        val listView = SimpleSelectorPrompt(options, "Select control type")
+        val listView = SimpleSelectorPrompt("Select control type", options)
         val option = listView.showPopup(placement, initialOption = selectedType) ?: return
         updateControlType(control, option, spec, placement)
     }

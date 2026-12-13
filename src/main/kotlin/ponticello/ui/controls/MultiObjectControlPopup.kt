@@ -48,7 +48,7 @@ class MultiObjectControlPopup(
                 t.applicableOn(obj, spec)
             }
         }
-        val type = SimpleSelectorPrompt(availableTypes, "Select control type")
+        val type = SimpleSelectorPrompt("Select control type", availableTypes)
             .showPopup(anchorNode = this.content) ?: return null
         return Option(text, type, null)
     }
